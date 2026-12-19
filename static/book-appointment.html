@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment - TeleMed</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2d3436;
+      --secondary: #6c757d;
+      --success: #28a745;
+      --info: #17a2b8;
+      --warning: #ffc107;
+      --danger: #dc3545;
+    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .sidebar { min-height: 100vh; background: var(--primary); }
+    .sidebar .nav-link { color: rgba(255,255,255,0.7); padding: 10px 15px; margin: 5px 0; border-radius: 4px; }
+    .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .sidebar .nav-link.active { color: var(--primary); background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .main-content { margin-left: 250px; padding: 2rem; }
+    .card { margin-bottom: 1rem; border: none; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .doctor-card { border: 2px solid transparent; transition: all 0.3s; cursor: pointer; }
+    .doctor-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .doctor-card.selected { border-color: var(--primary); box-shadow: 0 0 10px rgba(45,52,54,0.2); }
+    .error-msg { color: #dc3545; font-size: 0.85rem; display: none; margin-top: 4px; }
+    .is-invalid + .error-msg { display: block; }
+    section { scroll-margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <div class="p-3 border-bottom">
+      <h4 class="text-white mb-0"><i class="fas fa-stethoscope me-2"></i> TeleMed</h4>
+    </div>
+    <nav class="flex-column-1 pt-3">
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="#booknow">
+            <i class="fas fa-calendar-plus me-2"></i> Book Now
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#myappointments">
+            <i class="fas fa-calendar me-2"></i> My Appointments
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="p-3 border-top">
+      <button class="btn btn-outline-light w-100" onclick="window.location.href='index.html'">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="main-content">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white mb-4">
+      <div class="container">
+        <a class="navbar-brand" href="#">Book Appointment</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="patient-dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    
+    <section id="booknow">
+      <div class="row mb-4">
+        <div class="col-12">
+          <h4><i class="fas fa-search me-2 text-primary"></i> Search Doctors</h4>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-user-md"></i></span>
+            <input type="text" class="form-control" id="searchInput" placeholder="Search by specialty or name">
+          </div>
+        </div>
+        <div class="col-md-3 mb-3">
+          <select class="form-select" id="specialtyFilter">
+            <option>All Specialties</option>
+            <option>Cardiology</option>
+            <option>General Practice</option>
+            <option>Neurology</option>
+            <option>Pediatrics</option>
+            <option>Dermatology</option>
+            <option>Orthopedic</option>
+          </select>
+        </div>
+        <div class="col-md-3 mb-3">
+          <button class="btn btn-primary w-100" onclick="filterDoctors()">Search</button>
+        </div>
+      </div>
+
+      
+      <div class="row mt-4 g-3" id="doctorList">
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Ahmed Khan" data-specialty="Cardiology" data-fee="RM 150" data-desc="Experienced cardiologist with 15 years of practice. Specializes in heart disease prevention and treatment.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Ahmed Khan</h5>
+                  <small class="text-muted">Cardiologist</small>
+                </div>
+                <p class="card-text flex-grow-1">Experienced cardiologist with 15 years of practice. Specializes in heart disease prevention and treatment.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 150</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Fatima Ali" data-specialty="General Practice" data-fee="RM 100" data-desc="Comprehensive general medical care. Treatment of acute and chronic illnesses, preventive care, and health education.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Fatima Ali</h5>
+                  <small class="text-muted">General Practitioner</small>
+                </div>
+                <p class="card-text flex-grow-1">Comprehensive general medical care. Treatment of acute and chronic illnesses, preventive care, and health education.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 100</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Hassan Raza" data-specialty="Neurology" data-fee="RM 200" data-desc="Specializes in disorders of the brain, spinal cord, and nervous system. Headaches, seizures, and movement disorders.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Hassan Raza</h5>
+                  <small class="text-muted">Neurologist</small>
+                </div>
+                <p class="card-text flex-grow-1">Specializes in disorders of the brain, spinal cord, and nervous system. Headaches, seizures, and movement disorders.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 200</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Ayesha Malik" data-specialty="Pediatrics" data-fee="RM 120" data-desc="Child specialist from birth to adolescence. Growth monitoring, vaccinations, and childhood illnesses.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Ayesha Malik</h5>
+                  <small class="text-muted">Pediatrician</small>
+                </div>
+                <p class="card-text flex-grow-1">Child specialist from birth to adolescence. Growth monitoring, vaccinations, and childhood illnesses.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 120</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Usman Tariq" data-specialty="Dermatology" data-fee="RM 180" data-desc="Skin, hair, and nails specialist. Acne treatment, dermatological procedures, and skin cancer screening.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Usman Tariq</h5>
+                  <small class="text-muted">Dermatologist</small>
+                </div>
+                <p class="card-text flex-grow-1">Skin, hair, and nails specialist. Acne treatment, dermatological procedures, and skin cancer screening.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 180</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4 doctor-item" data-name="Dr. Zainab Shah" data-specialty="Orthopedic" data-fee="RM 220" data-desc="Musculoskeletal specialist. Joint pain, sports injuries, and surgical interventions.">
+          <div class="doctor-card" onclick="selectDoctor(this)">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="mb-3">
+                  <h5 class="card-title">Dr. Zainab Shah</h5>
+                  <small class="text-muted">Orthopedic</small>
+                </div>
+                <p class="card-text flex-grow-1">Musculoskeletal specialist. Joint pain, sports injuries, and surgical interventions.</p>
+                <div class="mt-auto d-flex justify-content-between">
+                  <small class="text-success"><i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i>Available</small>
+                  <small class="text-primary fw-bold">RM 220</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div id="noResults" class="text-center py-4" style="display: none;">
+        <i class="fas fa-search fa-2x text-muted mb-2"></i>
+        <p class="text-muted">No doctors found matching your search.</p>
+      </div>
+    </section>
+
+    
+    <section id="myappointments" class="mt-5">
+      <div class="row mb-4">
+        <div class="col-12">
+          <h4><i class="fas fa-calendar-check me-2 text-success"></i> Appointment Details</h4>
+        </div>
+      </div>
+      
+      <div class="card p-4 mb-4">
+        <h5><i class="fas fa-user-doctor me-2 text-primary"></i> Selected Doctor</h5>
+        <div class="row">
+          <div class="col-6">
+            <small id="selectedDoctorName">No doctor selected</small>
+          </div>
+          <div class="col-6 text-end">
+            <small id="selectedDoctorFee">Consultation Fee: —</small>
+          </div>
+        </div>
+      </div>
+
+      <form id="appointmentForm" novalidate>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Appointment Date <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="aptDate" required>
+            <div class="error-msg">Please select a future date</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Appointment Time <span class="text-danger">*</span></label>
+            <input type="time" class="form-control" id="aptTime" required min="08:00" max="17:00">
+            <div class="error-msg">Time must be between 08:00 AM and 05:00 PM</div>
+          </div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-12">
+            <label class="form-label">Reason for Visit <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="aptReason" rows="3" placeholder="Describe your symptoms or reason for appointment..." required minlength="10" maxlength="500"></textarea>
+            <div class="error-msg">Reason must be 10-500 characters</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2">Book Appointment</button>
+      </form>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ============ SIDEBAR ACTIVE LINK ============
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ============ DOCTOR SEARCH/FILTER ============
+    function filterDoctors() {
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const specialty = document.getElementById('specialtyFilter').value;
+      let visibleCount = 0;
+
+      document.querySelectorAll('.doctor-item').forEach(item => {
+        const name = item.dataset.name.toLowerCase();
+        const spec = item.dataset.specialty;
+        const matchSearch = name.includes(search) || spec.toLowerCase().includes(search);
+        const matchSpecialty = specialty === 'All Specialties' || spec === specialty;
+
+        if (matchSearch && matchSpecialty) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResults').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    // Real-time search
+    document.getElementById('searchInput').addEventListener('keyup', filterDoctors);
+    document.getElementById('specialtyFilter').addEventListener('change', filterDoctors);
+
+    // ============ DOCTOR SELECTION ============
+    function selectDoctor(card) {
+      // Remove selected class from all cards
+      document.querySelectorAll('.doctor-card').forEach(c => c.classList.remove('selected'));
+      // Add selected class to clicked card
+      card.classList.add('selected');
+
+      // Get doctor info
+      const parent = card.closest('.doctor-item');
+      const name = parent.dataset.name;
+      const specialty = parent.dataset.specialty;
+      const fee = parent.dataset.fee;
+
+      // Update selected doctor display
+      document.getElementById('selectedDoctorName').textContent = name + ' - ' + specialty;
+      document.getElementById('selectedDoctorFee').textContent = 'Consultation Fee: ' + fee;
+
+      // Scroll to appointment form
+      document.getElementById('myappointments').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ============ APPOINTMENT FORM VALIDATION ============
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const doctorName = document.getElementById('selectedDoctorName').textContent;
+      const date = document.getElementById('aptDate');
+      const time = document.getElementById('aptTime');
+      const reason = document.getElementById('aptReason');
+
+      let valid = true;
+
+      // Check if doctor is selected
+      if (doctorName === 'No doctor selected') {
+        alert('Please select a doctor first.');
+        document.getElementById('booknow').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      // Date validation - must be future
+      const selectedDate = new Date(date.value);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      if (!date.value || selectedDate < today) {
+        date.classList.add('is-invalid');
+        valid = false;
+      } else {
+        date.classList.remove('is-invalid');
+        date.classList.add('is-valid');
+      }
+
+      // Time validation - 08:00 to 17:00
+      const t = time.value;
+      if (!t || t < '08:00' || t > '17:00') {
+        time.classList.add('is-invalid');
+        valid = false;
+      } else {
+        time.classList.remove('is-invalid');
+        time.classList.add('is-valid');
+      }
+
+      // Reason validation - 10 to 500 chars
+      if (reason.value.trim().length < 10 || reason.value.trim().length > 500) {
+        reason.classList.add('is-invalid');
+        valid = false;
+      } else {
+        reason.classList.remove('is-invalid');
+        reason.classList.add('is-valid');
+      }
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+
+      alert('Appointment booked successfully!\n\nDoctor: ' + doctorName + '\nDate: ' + date.value + '\nTime: ' + time.value + '\n\nYou will be redirected to your dashboard.');
+      window.location.href = 'patient-dashboard.html';
+    });
+
+    // ============ REAL-TIME VALIDATION ============
+    document.querySelectorAll('#appointmentForm input, #appointmentForm textarea').forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.hasAttribute('required') && this.value.trim() === '') {
+          this.classList.add('is-invalid');
+        }
+      });
+      input.addEventListener('input', function() {
+        if (this.value.trim() !== '') {
+          this.classList.remove('is-invalid');
+        }
+      });
+    });
+
+    // ============ SET MIN DATE ============
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('aptDate').setAttribute('min', today);
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard - TeleMed</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2d3436;
+      --secondary: #6c757d;
+      --success: #28a745;
+      --info: #17a2b8;
+      --warning: #ffc107;
+      --danger: #dc3545;
+    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .sidebar { min-height: 100vh; background: var(--primary); }
+    .sidebar .nav-link { color: rgba(255,255,255,0.7); padding: 10px 15px; margin: 5px 0; border-radius: 4px; }
+    .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .sidebar .nav-link.active { color: var(--primary); background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .main-content { margin-left: 250px; padding: 2rem; }
+    .card { margin-bottom: 1rem; border: none; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .status-badge { font-size: 0.85rem; padding: 4px 8px; border-radius: 12px; }
+    .avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+    .error-msg { color: #dc3545; font-size: 0.85rem; display: none; margin-top: 4px; }
+    .is-invalid + .error-msg { display: block; }
+    section { scroll-margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  
+  <div class="sidebar">
+    <div class="p-3 border-bottom">
+      <h4 class="text-white mb-0"><i class="fas fa-stethoscope me-2"></i> TeleMed</h4>
+    </div>
+    <nav class="flex-column-1 pt-3">
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link active" href="#availability">
+            <i class="fas fa-heartbeat me-2"></i> Availability
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#appointments">
+            <i class="fas fa-calendar me-2"></i> Appointments
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#consultations">
+            <i class="fas fa-video me-2"></i> Consultations
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#profile">
+            <i class="fas fa-user me-2"></i> Profile
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="p-3 border-top">
+      <button class="btn btn-outline-light w-100" onclick="window.location.href='index.html'">
+        <i class="fas fa-sign-out-alt me-2"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="main-content">
+
+    
+    <nav class="navbar navbar-expand-lg navbar-light bg-white mb-3">
+      <div class="container">
+        <a class="navbar-brand" href="#">Welcome, Doctor</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                <i class="fas fa-user-md me-2"></i> Dr. Ahmed Khan
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#profile">My Profile</a></li>
+                <li><a class="dropdown-item" href="#availability">Availability</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="index.html">Logout</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="card bg-primary text-white stat-card">
+          <div class="card-body">
+            <h3 class="card-title">12</h3>
+            <p class="card-text">Active Patients</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card bg-success text-white stat-card">
+          <div class="card-body">
+            <h3 class="card-title">24</h3>
+            <p class="card-text">Consultations</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card bg-info text-white stat-card">
+          <div class="card-body">
+            <h3 class="card-title">5</h3>
+            <p class="card-text">Available Slots</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="card bg-warning text-dark stat-card">
+          <div class="card-body">
+            <h3 class="card-title">3</h3>
+            <p class="card-text">Urgent Cases</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <section id="availability" class="mb-4">
+      <div class="row">
+        <div class="col-12">
+          <h4><i class="fas fa-heartbeat me-2 text-primary"></i> Manage Availability</h4>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h5>Morning Slot</h5>
+              <p class="mb-1">08:00 AM - 12:00 PM</p>
+              <small class="text-success">Available</small>
+              <div class="mt-2">
+                <button class="btn btn-sm btn-outline-danger" onclick="removeSlot(this)">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h5>Afternoon Slot</h5>
+              <p class="mb-1">02:00 PM - 05:00 PM</p>
+              <small class="text-success">Available</small>
+              <div class="mt-2">
+                <button class="btn btn-sm btn-outline-danger" onclick="removeSlot(this)">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <form id="availabilityForm" novalidate>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Add Availability Slot <span class="text-danger">*</span></label>
+            <input type="time" class="form-control" id="slotTime" required min="08:00" max="17:00">
+            <div class="error-msg">Time must be between 08:00 AM and 05:00 PM</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Duration (mins) <span class="text-danger">*</span></label>
+            <input type="number" class="form-control" id="slotDuration" placeholder="30" required min="15" max="120">
+            <div class="error-msg">Duration must be between 15 and 120 minutes</div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 mt-3">Save Slot</button>
+      </form>
+    </section>
+
+    
+    <section id="appointments" class="mb-4">
+      <div class="row">
+        <div class="col-12">
+          <h4><i class="fas fa-calendar me-2 text-primary"></i> Appointments</h4>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ali Ahmed</td>
+              <td>Today, 09:00 AM</td>
+              <td>09:00 AM</td>
+              <td>Video Call</td>
+              <td><span class="badge bg-success status-badge">Confirmed</span></td>
+              <td><button class="btn btn-sm btn-outline-primary" onclick="window.location.href='telemedicine.html'">Start Consult</button></td>
+            </tr>
+            <tr>
+              <td>Fatima Noor</td>
+              <td>Today, 11:30 AM</td>
+              <td>11:30 AM</td>
+              <td>Video Call</td>
+              <td><span class="badge bg-info status-badge">Pending</span></td>
+              <td><button class="btn btn-sm btn-outline-primary" onclick="window.location.href='telemedicine.html'">Join</button></td>
+            </tr>
+            <tr>
+              <td>Hassan Raza</td>
+              <td>Tomorrow, 02:00 PM</td>
+              <td>02:00 PM</td>
+              <td>Video Call</td>
+              <td><span class="badge bg-warning text-dark status-badge">Scheduled</span></td>
+              <td><button class="btn btn-sm btn-outline-primary" onclick="viewDetails('Hassan Raza', 'Tomorrow, 02:00 PM')">View Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    
+    <section id="consultations">
+      <div class="row">
+        <div class="col-12">
+          <h4><i class="fas fa-video me-2 text-success"></i> Recent Consultations</h4>
+        </div>
+      </div>
+      <div class="list-group mb-3">
+        <a href="#" class="list-group-item list-group-item-action">
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">Patient: Ali Ahmed</h6>
+            <small>15 min ago</small>
+          </div>
+          <p class="mb-1">Discussed hypertension medication. Prescription sent.</p>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action">
+          <div class="d-flex w-100 justify-content-between">
+            <h6 class="mb-1">Patient: Fatima Noor</h6>
+            <small>1 hour ago</small>
+          </div>
+          <p class="mb-1">Follow-up consultation for diabetes.</p>
+        </a>
+      </div>
+      <hr>
+      <div class="row">
+        <div class="col-12">
+          <h5>Prescriptions Today</h5>
+          <p class="mb-2">Amoxicillin 500mg prescribed to 3 patients</p>
+          <p class="mb-2">Cetirizine 10mg prescribed to 2 patients</p>
+          <p class="mb-0">Paracetamol 500mg prescribed to 1 patient</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="profile" class="mt-4">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="text-center mb-3">
+            <img src="https://via.placeholder.com/150" alt="Doctor" class="avatar mb-2">
+            <h5>Dr. Ahmed Khan</h5>
+            <small class="text-primary">Cardiologist</small>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <h4>Doctor Profile</h4>
+          <form id="doctorProfileForm" novalidate>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="docName" value="Dr. Ahmed Khan" required minlength="3" maxlength="50">
+                <div class="error-msg">Name must be 3-50 characters</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Specialization <span class="text-danger">*</span></label>
+                <select class="form-select" id="docSpec" required>
+                  <option value="">Choose...</option>
+                  <option selected>Cardiology</option>
+                  <option>General Practice</option>
+                  <option>Neurology</option>
+                  <option>Pediatrics</option>
+                  <option>Dermatology</option>
+                  <option>Orthopedic</option>
+                </select>
+                <div class="error-msg">Please select a specialization</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">License No <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="docLicense" value="MCN-123456" required pattern="MCN-\d{6}">
+                <div class="error-msg">Format: MCN-XXXXXX (6 digits)</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Contact No <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="docContact" value="+60123456789" required pattern="\+?[0-9]{10,15}">
+                <div class="error-msg">Enter 10-15 digit phone number</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="docEmail" value="ahmed@telemed.my" required>
+                <div class="error-msg">Enter a valid email</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Years of Experience <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="docExp" value="15" required min="0" max="60">
+                <div class="error-msg">Experience must be between 0 and 60 years</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 mt-3">Update Profile</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ============ SIDEBAR ACTIVE LINK ============
+    document.querySelectorAll('.sidebar .nav-link').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // ============ VALIDATION HELPERS ============
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\+?[0-9]{10,15}$/;
+    const licenseRegex = /^MCN-\d{6}$/;
+
+    function showError(input, condition) {
+      if (condition) {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+      } else {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+      return !condition;
+    }
+
+    // ============ AVAILABILITY FORM ============
+    document.getElementById('availabilityForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const time = document.getElementById('slotTime');
+      const duration = document.getElementById('slotDuration');
+
+      let valid = true;
+      const t = time.value;
+      valid &= showError(time, !t || t < '08:00' || t > '17:00');
+      valid &= showError(duration, !duration.value || duration.value < 15 || duration.value > 120);
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+      alert('Availability slot saved: ' + t + ' for ' + duration.value + ' minutes');
+      this.reset();
+      document.querySelectorAll('#availabilityForm .is-valid').forEach(el => el.classList.remove('is-valid'));
+    });
+
+    // ============ DOCTOR PROFILE FORM ============
+    document.getElementById('doctorProfileForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('docName');
+      const spec = document.getElementById('docSpec');
+      const license = document.getElementById('docLicense');
+      const contact = document.getElementById('docContact');
+      const email = document.getElementById('docEmail');
+      const exp = document.getElementById('docExp');
+
+      let valid = true;
+      valid &= showError(name, name.value.trim().length < 3 || name.value.trim().length > 50);
+      valid &= showError(spec, spec.value === '');
+      valid &= showError(license, !licenseRegex.test(license.value));
+      valid &= showError(contact, !phoneRegex.test(contact.value));
+      valid &= showError(email, !emailRegex.test(email.value));
+      valid &= showError(exp, !exp.value || exp.value < 0 || exp.value > 60);
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+      alert('Profile updated successfully!');
+    });
+
+    // ============ REMOVE SLOT ============
+    function removeSlot(button) {
+      if (confirm('Are you sure you want to remove this slot?')) {
+        button.closest('.col-md-6').remove();
+      }
+    }
+
+    // ============ VIEW DETAILS ============
+    function viewDetails(patient, date) {
+      alert('Appointment Details:\nPatient: ' + patient + '\nDate: ' + date + '\nType: Video Call\nStatus: Scheduled');
+    }
+
+    // ============ REAL-TIME VALIDATION ============
+    document.querySelectorAll('input, select').forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.hasAttribute('required') && this.value.trim() === '') {
+          this.classList.add('is-invalid');
+        }
+      });
+      input.addEventListener('input', function() {
+        if (this.value.trim() !== '') {
+          this.classList.remove('is-invalid');
+        }
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

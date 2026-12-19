@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Doc Appointment & Telemedicine System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2d3436;
+      --secondary: #6c757d;
+      --success: #28a745;
+      --info: #17a2b8;
+      --warning: #ffc107;
+      --danger: #dc3545;
+    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .navbar-brand { font-weight: bold; color: var(--primary); }
+    .nav-link { color: #6c757d; transition: color 0.3s; }
+    .nav-link:hover { color: var(--primary); }
+    .card { margin-bottom: 1rem; border: none; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background-color: #1a1f23; border-color: #1a1f23; }
+    .hero-section { padding-top: 100px !important; }
+    .error-msg { color: #dc3545; font-size: 0.85rem; display: none; margin-top: 4px; }
+    .is-invalid + .error-msg { display: block; }
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <i class="fas fa-stethoscope me-2"></i> TeleMed
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#patients">Patients</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#book">Book Appointment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#telemed">Consult</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+  <section class="hero-section min-vh-80 bg-light py-5 px-0 px-md-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 pb-4 pb-lg-0">
+          <h1 class="display-4 mb-3">Online Doctor Appointment & Telemedicine</h1>
+          <p class="lead mb-4">Book consultations, video calls, and manage your health online.</p>
+          <div class="d-grid gap-2 d-md-block">
+            <button class="btn btn-primary btn-lg" onclick="scrollToSection('book')">Book Appointment</button>
+            <button class="btn btn-outline-dark btn-lg" onclick="scrollToSection('patients')">Patient Login</button>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="card p-4 p-lg-5 shadow">
+            <h3><i class="fas fa-user-md me-2 text-primary"></i> How It Works</h3>
+            <ol class="list-group list-group-numbered">
+              <li class="list-group-item">Search for a doctor</li>
+              <li class="list-group-item">Book a convenient time</li>
+              <li class="list-group-item">Start video consultation</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="patients" class="py-5">
+    <div class="container">
+      <div class="row">
+        
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-user-plus me-2 text-success"></i> Patient Registration</h4>
+              <p class="card-text">Register as a patient to book appointments, view medical history, and start telemedicine consultations.</p>
+              <hr>
+              <form id="patientRegForm" novalidate>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="pRegName" placeholder="Ali Ahmed" required minlength="3" maxlength="50">
+                    <div class="error-msg">Name must be 3-50 characters</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="pRegEmail" placeholder="ali@example.com" required>
+                    <div class="error-msg">Enter a valid email address</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Password <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="pRegPassword" placeholder="••••••" required minlength="8">
+                    <div class="error-msg">Password must be 8+ chars with uppercase, lowercase, number & special</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="pRegConfirm" placeholder="••••••" required>
+                    <div class="error-msg">Passwords do not match</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-sign-in-alt me-2 text-info"></i> Patient Login</h4>
+              <p class="card-text">Login to view your appointments and start consultations.</p>
+              <hr>
+              <form id="patientLoginForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="pLoginEmail" placeholder="ali@example.com" required>
+                  <div class="error-msg">Enter a valid email</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password <span class="text-danger">*</span></label>
+                  <input type="password" class="form-control" id="pLoginPassword" placeholder="••••••" required>
+                  <div class="error-msg">Password is required</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="doctors" class="py-5 bg-light">
+    <div class="container">
+      <div class="row">
+        
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-user-tie me-2 text-warning"></i> Doctor Registration</h4>
+              <p class="card-text">Doctors can register to manage availability, view appointments, and conduct teleconsultations.</p>
+              <hr>
+              <form id="doctorRegForm" novalidate>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="dRegName" placeholder="Dr. Ahmed Khan" required minlength="3" maxlength="50">
+                    <div class="error-msg">Name must be 3-50 characters</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Specialization <span class="text-danger">*</span></label>
+                    <select class="form-select" id="dRegSpec" required>
+                      <option value="">Choose...</option>
+                      <option>Cardiology</option>
+                      <option>General Practice</option>
+                      <option>Neurology</option>
+                      <option>Pediatrics</option>
+                      <option>Dermatology</option>
+                      <option>Orthopedic</option>
+                    </select>
+                    <div class="error-msg">Please select a specialization</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">License No <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="dRegLicense" placeholder="MCN-123456" required pattern="MCN-\d{6}">
+                    <div class="error-msg">Format: MCN-XXXXXX (6 digits)</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Contact <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="dRegContact" placeholder="+60123456789" required pattern="\+?[0-9]{10,15}">
+                    <div class="error-msg">Enter 10-15 digit phone number</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="dRegEmail" placeholder="doctor@telemed.my" required>
+                    <div class="error-msg">Enter a valid email</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Password <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="dRegPassword" placeholder="••••••" required minlength="8">
+                    <div class="error-msg">Password must be 8+ chars</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-stethoscope me-2 text-primary"></i> Doctor Login</h4>
+              <p class="card-text">Doctors login to manage their schedule and conduct consultations.</p>
+              <hr>
+              <form id="doctorLoginForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="dLoginEmail" placeholder="doctor@telemed.my" required>
+                  <div class="error-msg">Enter a valid email</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password <span class="text-danger">*</span></label>
+                  <input type="password" class="form-control" id="dLoginPassword" placeholder="••••••" required>
+                  <div class="error-msg">Password is required</div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="book" class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-calendar-plus me-2 text-primary"></i> Book Appointment</h4>
+              <p class="card-text">Select a doctor, date, and time to book your consultation.</p>
+              <hr>
+              <form id="appointmentForm" novalidate>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Select Doctor <span class="text-danger">*</span></label>
+                    <select class="form-select" id="aptDoctor" required>
+                      <option value="">Choose a doctor</option>
+                      <option value="Dr. Ahmed Khan - Cardiology">Dr. Ahmed Khan - Cardiology (RM 150)</option>
+                      <option value="Dr. Fatima Ali - General Practice">Dr. Fatima Ali - General Practice (RM 100)</option>
+                      <option value="Dr. Hassan Raza - Neurology">Dr. Hassan Raza - Neurology (RM 200)</option>
+                      <option value="Dr. Ayesha Malik - Pediatrics">Dr. Ayesha Malik - Pediatrics (RM 120)</option>
+                      <option value="Dr. Usman Tariq - Dermatology">Dr. Usman Tariq - Dermatology (RM 180)</option>
+                      <option value="Dr. Zainab Shah - Orthopedic">Dr. Zainab Shah - Orthopedic (RM 220)</option>
+                    </select>
+                    <div class="error-msg">Please select a doctor</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Appointment Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="aptDate" required>
+                    <div class="error-msg">Please select a future date</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label">Appointment Time <span class="text-danger">*</span></label>
+                    <input type="time" class="form-control" id="aptTime" required min="08:00" max="17:00">
+                    <div class="error-msg">Time must be between 08:00 AM and 05:00 PM</div>
+                  </div>
+                </div>
+                <div class="row mb-3">
+                  <div class="col-12">
+                    <label class="form-label">Reason for Visit <span class="text-danger">*</span></label>
+                    <textarea class="form-control" id="aptReason" rows="3" placeholder="Describe your symptoms..." required minlength="10" maxlength="500"></textarea>
+                    <div class="error-msg">Reason must be 10-500 characters</div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Book Appointment</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="telemed" class="py-5 bg-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 mx-auto">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><i class="fas fa-video me-2 text-success"></i> Telemedicine Consultation</h4>
+              <p class="card-text">Start a video consultation with your booked doctor.</p>
+              <hr>
+              <div class="text-center py-5">
+                <i class="fas fa-video fa-3x text-primary mb-3"></i>
+                <h3>Video Consultation Area</h3>
+                <p class="text-muted mb-4">Waiting for doctor to join...</p>
+                <button class="btn btn-primary px-4 py-2" onclick="window.location.href='telemedicine.html'">Start Consultation</button>
+              </div>
+              <div class="row mt-4">
+                <div class="col-12">
+                  <h5>Recent Consultations</h5>
+                  <div class="list-group">
+                    <a href="#" class="list-group-item list-group-item-action">
+                      <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">Dr. Ahmed Khan - 15 min ago</h6>
+                        <small>Video call completed</small>
+                      </div>
+                      <p class="mb-1">Discussed flu symptoms and prescribed medication.</p>
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                      <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">Dr. Fatima Ali - 2 hours ago</h6>
+                        <small>Video call completed</small>
+                      </div>
+                      <p class="mb-1">Follow-up consultation for chronic condition.</p>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer class="py-4 bg-dark text-white mt-auto">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-0 small">2026 Online Doc Appointment System. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-end">
+          <small>Platform for modern healthcare delivery</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ============ SCROLL FUNCTION ============
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ============ VALIDATION HELPERS ============
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    const phoneRegex = /^\+?[0-9]{10,15}$/;
+    const licenseRegex = /^MCN-\d{6}$/;
+
+    function showError(input, condition) {
+      if (condition) {
+        input.classList.add('is-invalid');
+        input.classList.remove('is-valid');
+      } else {
+        input.classList.remove('is-invalid');
+        input.classList.add('is-valid');
+      }
+      return !condition;
+    }
+
+    // ============ PATIENT REGISTRATION ============
+    document.getElementById('patientRegForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('pRegName');
+      const email = document.getElementById('pRegEmail');
+      const password = document.getElementById('pRegPassword');
+      const confirm = document.getElementById('pRegConfirm');
+
+      let valid = true;
+      valid &= showError(name, name.value.trim().length < 3 || name.value.trim().length > 50);
+      valid &= showError(email, !emailRegex.test(email.value));
+      valid &= showError(password, !passwordRegex.test(password.value));
+      valid &= showError(confirm, confirm.value !== password.value || confirm.value === '');
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+      alert('Patient registered successfully! Please login.');
+      window.location.href = 'patient-dashboard.html';
+    });
+
+    // ============ PATIENT LOGIN ============
+    document.getElementById('patientLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('pLoginEmail');
+      const password = document.getElementById('pLoginPassword');
+
+      let valid = true;
+      valid &= showError(email, !emailRegex.test(email.value));
+      valid &= showError(password, password.value.trim() === '');
+
+      if (!valid) {
+        alert('Please enter valid credentials.');
+        return;
+      }
+      alert('Login successful! Redirecting to dashboard...');
+      window.location.href = 'patient-dashboard.html';
+    });
+
+    // ============ DOCTOR REGISTRATION ============
+    document.getElementById('doctorRegForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('dRegName');
+      const spec = document.getElementById('dRegSpec');
+      const license = document.getElementById('dRegLicense');
+      const contact = document.getElementById('dRegContact');
+      const email = document.getElementById('dRegEmail');
+      const password = document.getElementById('dRegPassword');
+
+      let valid = true;
+      valid &= showError(name, name.value.trim().length < 3 || name.value.trim().length > 50);
+      valid &= showError(spec, spec.value === '');
+      valid &= showError(license, !licenseRegex.test(license.value));
+      valid &= showError(contact, !phoneRegex.test(contact.value));
+      valid &= showError(email, !emailRegex.test(email.value));
+      valid &= showError(password, !passwordRegex.test(password.value));
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+      alert('Doctor registered successfully! Please login.');
+      window.location.href = 'doctor-dashboard.html';
+    });
+
+    // ============ DOCTOR LOGIN ============
+    document.getElementById('doctorLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('dLoginEmail');
+      const password = document.getElementById('dLoginPassword');
+
+      let valid = true;
+      valid &= showError(email, !emailRegex.test(email.value));
+      valid &= showError(password, password.value.trim() === '');
+
+      if (!valid) {
+        alert('Please enter valid credentials.');
+        return;
+      }
+      alert('Login successful! Redirecting to dashboard...');
+      window.location.href = 'doctor-dashboard.html';
+    });
+
+    // ============ APPOINTMENT BOOKING ============
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const doctor = document.getElementById('aptDoctor');
+      const date = document.getElementById('aptDate');
+      const time = document.getElementById('aptTime');
+      const reason = document.getElementById('aptReason');
+
+      let valid = true;
+      valid &= showError(doctor, doctor.value === '');
+
+      // Date must be today or future
+      const selectedDate = new Date(date.value);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      valid &= showError(date, !date.value || selectedDate < today);
+
+      // Time between 08:00 and 17:00
+      const t = time.value;
+      valid &= showError(time, !t || t < '08:00' || t > '17:00');
+
+      valid &= showError(reason, reason.value.trim().length < 10 || reason.value.trim().length > 500);
+
+      if (!valid) {
+        alert('Please fix the errors in the form.');
+        return;
+      }
+      alert('Appointment booked successfully with ' + doctor.value + '!');
+      window.location.href = 'patient-dashboard.html';
+    });
+
+    // ============ REAL-TIME VALIDATION ============
+    document.querySelectorAll('input, select, textarea').forEach(input => {
+      input.addEventListener('blur', function() {
+        if (this.hasAttribute('required') && this.value.trim() === '') {
+          this.classList.add('is-invalid');
+        }
+      });
+      input.addEventListener('input', function() {
+        if (this.value.trim() !== '') {
+          this.classList.remove('is-invalid');
+        }
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
